@@ -50,14 +50,23 @@ function App() {
                     <p>Click letters (or use your keyboard) to build text.</p>
                 </div>
 
-                {/* Output Display */}
                 <div className="output">
                     {output || "Your text will appear here..."}
                 </div>
 
                 {/* Keyboard Keys */}
                 <div className="keyboard">
-                    {/* Backspace */}
+                    {alphabets.map((letter) => (
+                        <button
+                            type="button"
+                            className="key"
+                            key={letter}
+                            onClick={() => setOutput((prev) => prev + letter)}
+                        >
+                            {letter}
+                        </button>
+                    ))}
+
                     <button
                         type="button"
                         className="key backspace"
@@ -65,20 +74,6 @@ function App() {
                     >
                         Backspace
                     </button>
-                    {alphabets.map((letter) => (
-                        <button
-                            type="button"
-                            className="key"
-                            key={letter}
-                            onClick={() => {
-                                setOutput((prevOutput) => prevOutput + letter);
-                            }}
-                        >
-                            {letter}
-                        </button>
-                    ))}
-
-
                 </div>
 
             </div>
