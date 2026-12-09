@@ -1,0 +1,143 @@
+/* Global Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6fa;
+    color: #111827;
+}
+
+/* Main Container */
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+/* Main Card */
+.keyboard-card {
+    width: 100%;
+    max-width: 700px;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    color: #111827;
+}
+
+.header p {
+    font-size: 14px;
+    color: #718096;
+    margin: 0;
+}
+
+/* Output Area */
+.output {
+    width: 100%;
+    min-height: 25px;
+    padding: 18px;
+    margin-bottom: 22px;
+    border: 1px solid #e2e5eb;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    font-size: 15px;
+    /* font-weight: 600; */
+    color: #111827;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Keyboard Layout */
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+/* Alphabet Keys */
+.key {
+    min-height: 48px;
+    padding: 10px;
+    border: 1px solid #e2e5eb;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.key:hover {
+    border-color: #000;
+}
+
+.key:active {
+    transform: scale(0.95);
+}
+
+/* Backspace Button */
+.backspace {
+    grid-column: span 7;
+    justify-self: end;
+}
+
+.backspace:hover {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .keyboard-card {
+        padding: 20px 15px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .keyboard {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+    }
+
+    .key {
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .backspace {
+        grid-column: span 5;
+    }
+}
+
+@media (max-width: 350px) {
+    .keyboard {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .backspace {
+        grid-column: span 4;
+    }
+}
