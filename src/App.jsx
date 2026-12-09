@@ -5,10 +5,7 @@ import "./index.css";
 function App() {
     const [output, setOutput] = useState("");
 
-    // Handle alphabet button click
-    const handleKeyClick = (letter) => {
-        setOutput((prevOutput) => prevOutput + letter);
-    };
+
 
     // Handle Backspace button
     const handleBackspace = () => {
@@ -55,7 +52,7 @@ function App() {
 
                 {/* Output Display */}
                 <div className="output">
-                    {output ? output : "Your text will appear here..."}
+                    {output || "Your text will appear here..."}
                 </div>
 
                 {/* Keyboard Keys */}
@@ -73,7 +70,9 @@ function App() {
                             type="button"
                             className="key"
                             key={letter}
-                            onClick={() => handleKeyClick(letter)}
+                            onClick={() => {
+                                setOutput((prevOutput) => prevOutput + letter);
+                            }}
                         >
                             {letter}
                         </button>
